@@ -2,7 +2,7 @@
 
 *Every book is a door.*
 
-An interactive web experience showcasing twenty worlds from my favourite books, from Hogwarts and Narnia to Middle-earth, Olympus, Panem and the bottom of Captain Nemo's ocean.
+A personal showcase of my favourite books. Not a catalogue of every book, just the twenty worlds that mean the most to me, from Hogwarts and Narnia to Middle-earth, Olympus, Panem and the bottom of Captain Nemo's ocean.
 
 **Web Designing Mid-Term Project** · B.Tech, Manav Rachna University · Satvik Devgan
 
