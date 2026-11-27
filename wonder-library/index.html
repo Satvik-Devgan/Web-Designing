@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wonder Library | Satvik Devgan</title>
+  <meta name="description" content="An interactive library of the worlds I have lived in: Harry Potter, Narnia, Middle-earth, Olympus, Panem and more.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="progress"></div>
+  <canvas id="trail" aria-hidden="true"></canvas>
+  <div id="lantern" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand"><span class="brand-icon">✦</span> The Wonder Library</a>
+    <nav class="nav-links">
+      <a href="#shelf">Shelf</a>
+      <a href="#sky">Constellation</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="tool" id="btnRandom" title="Open a random world (or type: accio)">✧ Surprise me</button>
+      <button class="tool" id="btnLantern" title="Lights out: explore by lantern (or type: nox / lumos)" aria-pressed="false">🕯</button>
+      <button class="tool" id="btnSound" title="Sound" aria-pressed="false">🔇</button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="eyebrow reveal">Every book is a door</p>
+      <h1 class="sr-only">The Wonder Library</h1>
+      <div class="hero-spacer"></div>
+      <p class="hero-sub reveal">Twenty worlds I have lived in, from a cupboard under the stairs to the bottom of the sea. <br>Move your cursor through the stardust. Then step inside.</p>
+      <a href="#shelf" class="cta reveal">Step through <span>↓</span></a>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats">
+    <div class="stat reveal"><span class="num" data-count="worlds">0</span><span class="lbl">worlds</span></div>
+    <div class="stat reveal"><span class="num" data-count="books">0</span><span class="lbl">books</span></div>
+    <div class="stat reveal"><span class="num" data-count="authors">0</span><span class="lbl">authors</span></div>
+    <div class="stat reveal"><span class="num" data-count="years">0</span><span class="lbl">years of stories</span></div>
+  </section>
+
+  <!-- ============ SHELF ============ -->
+  <section class="section" id="shelf">
+    <h2 class="title reveal">The Shelf</h2>
+    <p class="subtitle reveal">Hover to wake a book. Click to fall inside it.</p>
+    <div class="controls reveal">
+      <div class="chips" id="chips"></div>
+      <label class="search">
+        <span>⌕</span>
+        <input type="search" id="search" placeholder="Search a title, author or book...">
+      </label>
+    </div>
+    <div class="shelf" id="shelfGrid"></div>
+    <p class="empty" id="empty" hidden>No world matches that spell. Try another.</p>
+  </section>
+
+  <!-- ============ CONSTELLATION ============ -->
+  <section class="section" id="sky">
+    <h2 class="title reveal">The Constellation of Stories</h2>
+    <p class="subtitle reveal">Every star is a world. Lines join worlds that share a heart: magic, war, friendship, prophecy. Hover a star to hear its name.</p>
+    <div class="sky-wrap reveal">
+      <canvas id="skyCanvas"></canvas>
+      <div class="sky-tip" id="skyTip"></div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="section" id="timeline">
+    <h2 class="title reveal">Four Centuries of Wonder</h2>
+    <p class="subtitle reveal">From a moonlit wood in 1595 to a Cold War secret in 2015. Drag or scroll sideways.</p>
+    <div class="timeline reveal" id="timelineTrack">
+      <div class="tl-line"></div>
+      <div class="tl-items" id="tlItems"></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section" id="quiz">
+    <h2 class="title reveal">Which World Would Claim You?</h2>
+    <p class="subtitle reveal">Five questions. One door opens.</p>
+    <div class="quiz-card reveal" id="quizCard"></div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-big">“Every book is a door.”</p>
+    <p>Curated with love by <strong>Satvik Devgan</strong> · B.Tech Web Designing Project · Manav Rachna University</p>
+    <p class="small">Book covers courtesy of <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. All titles and cover art belong to their authors and publishers. Built with HTML, CSS and JavaScript.</p>
+    <p class="small hint">Secret spells: type <kbd>lumos</kbd>, <kbd>nox</kbd> or <kbd>accio</kbd> anywhere.</p>
+  </footer>
+
+  <!-- ============ PORTAL (book detail) ============ -->
+  <div class="portal" id="portal" role="dialog" aria-modal="true" aria-hidden="true">
+    <canvas id="portalCanvas" aria-hidden="true"></canvas>
+    <div class="portal-inner">
+      <button class="portal-close" id="portalClose" aria-label="Close">✕</button>
+      <button class="portal-nav prev" id="portalPrev" aria-label="Previous world">‹</button>
+      <button class="portal-nav next" id="portalNext" aria-label="Next world">›</button>
+      <div class="portal-grid">
+        <div class="portal-book-wrap">
+          <div class="big-book" id="bigBook">
+            <div class="big-front"><img id="bigCover" alt=""></div>
+            <div class="big-spine"></div>
+            <div class="big-pages"></div>
+          </div>
+        </div>
+        <div class="portal-text">
+          <p class="p-meta" id="pMeta"></p>
+          <h2 class="p-title" id="pTitle"></h2>
+          <p class="p-author" id="pAuthor"></p>
+          <p class="p-tagline" id="pTagline"></p>
+          <p class="p-about" id="pAbout"></p>
+          <blockquote class="p-quote" id="pQuote" hidden></blockquote>
+          <div class="p-feel"><span>What it feels like</span><p id="pFeel"></p></div>
+          <div class="moods" id="pMoods"></div>
+          <div class="tags" id="pTags"></div>
+          <div class="volumes-wrap">
+            <h3 id="pVolTitle">The books</h3>
+            <div class="volumes" id="pVolumes"></div>
+          </div>
+          <button class="fav" id="pFav">♡ Add to favourites</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
