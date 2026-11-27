@@ -82,7 +82,7 @@
   function countUp(el) {
     const end = totals[el.dataset.count], dur = 1800, t0 = performance.now();
     const step = now => {
-      const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 4);
+      const k = Math.max(0, Math.min((now - t0) / dur, 1)), e = 1 - Math.pow(1 - k, 4);
       el.textContent = Math.round(end * e);
       if (k < 1) requestAnimationFrame(step);
     };
