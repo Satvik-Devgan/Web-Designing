@@ -43,7 +43,7 @@ function StardustHero(canvas) {
     const cy = sr.height ? sr.top - cr.top + sr.height / 2 : H * 0.47;
     lines.forEach((l, i) => o.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * size * 1.05));
     const data = o.getImageData(0, 0, W, H).data;
-    const gap = small ? 3 : 4;
+    const gap = 3;
     const targets = [];
     for (let y = 0; y < H; y += gap)
       for (let x = 0; x < W; x += gap)
@@ -59,7 +59,7 @@ function StardustHero(canvas) {
     particles = targets.map(t => ({
       x: rand(0, W), y: rand(-H * 0.2, H * 1.2),
       tx: t.x, ty: t.y, vx: 0, vy: 0,
-      r: rand(0.8, small ? 1.5 : 2), c: palette[(Math.random() * palette.length) | 0],
+      r: rand(0.9, small ? 1.6 : 2.1), c: palette[(Math.random() * palette.length) | 0],
       tw: rand(0, Math.PI * 2), ease: rand(0.025, 0.06)
     }));
     stars = Array.from({ length: Math.floor((W * H) / 5500) }, () => ({
