@@ -76,7 +76,7 @@ const WORLDS = [
     title: "Monte Cristo & The Musketeers",
     author: "Alexandre Dumas",
     year: 1844,
-    cover: 14566393,
+    cover: 14937760,
     colors: ["#2a1a3d", "#e0b84f"],
     effect: "coins",
     cats: ["classic", "adventure", "power"],
@@ -90,7 +90,7 @@ const WORLDS = [
     moods: { wonder: 70, darkness: 72, adventure: 92, heart: 75 },
     volumes: [
       { t: "The Three Musketeers", y: 1844, c: 11929973 },
-      { t: "The Count of Monte Cristo", y: 1844, c: 14566393 }
+      { t: "The Count of Monte Cristo", y: 1844, c: 14937760 }
     ]
   },
   {
@@ -248,7 +248,7 @@ const WORLDS = [
     title: "The Fellowship of the Ring",
     author: "J.R.R. Tolkien",
     year: 1954,
-    cover: 14627060,
+    cover: 505156,
     colors: ["#1f2a14", "#d9b44a"],
     effect: "leaves",
     cats: ["fantasy", "adventure"],
@@ -259,7 +259,7 @@ const WORLDS = [
     feel:
       "The book that built the whole fantasy genre. A world so complete it has its own languages, songs and ancient history.",
     moods: { wonder: 97, darkness: 70, adventure: 95, heart: 88 },
-    volumes: [{ t: "The Fellowship of the Ring", y: 1954, c: 14627060 }]
+    volumes: [{ t: "The Fellowship of the Ring", y: 1954, c: 505156 }]
   },
   {
     id: "hobbit",
@@ -320,7 +320,7 @@ const WORLDS = [
     title: "Heidi",
     author: "Johanna Spyri",
     year: 1881,
-    cover: 13337161,
+    cover: 2668686,
     colors: ["#1d4d2b", "#ffd6e0"],
     effect: "petals",
     cats: ["classic", "heart"],
@@ -331,7 +331,7 @@ const WORLDS = [
     feel:
       "Clean mountain air in book form. A reminder of how big and bright the world felt as a child.",
     moods: { wonder: 75, darkness: 20, adventure: 40, heart: 98 },
-    volumes: [{ t: "Heidi", y: 1881, c: 13337161 }]
+    volumes: [{ t: "Heidi", y: 1881, c: 2668686 }]
   },
   {
     id: "littlewomen",
