@@ -1,5 +1,5 @@
 /* =========================================================
-   The Wonder Library : canvas effects
+   My Library : canvas effects
    1. Stardust title (hero)
    2. Sparkle cursor trail
    3. Portal weather (a different atmosphere for every world)
@@ -31,8 +31,8 @@ function StardustHero(canvas) {
     off.width = W; off.height = H;
     const o = off.getContext("2d");
     const small = W < 700;
-    const lines = small ? ["The Wonder", "Library"] : ["The Wonder Library"];
-    let size = small ? W / 6.6 : Math.min(W / 10.5, 130);
+    const lines = ["My Library"];
+    let size = small ? W / 6.4 : Math.min(W / 7.2, 170);
     o.fillStyle = "#fff";
     o.textAlign = "center";
     o.textBaseline = "middle";

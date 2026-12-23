@@ -1,5 +1,5 @@
 /* =========================================================
-   The Wonder Library : main application
+   My Library : main application
    ========================================================= */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);

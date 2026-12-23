@@ -1,5 +1,5 @@
 /* =========================================================
-   The Wonder Library : book data
+   My Library : book data
    Covers are loaded from the Open Library Covers API
    (https://openlibrary.org/dev/docs/api/covers)
    To add a book: copy one object below and change the fields.

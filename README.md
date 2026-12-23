@@ -3,4 +3,4 @@ This is meant to contain codes of Web Design like html/css/reactjs etc. I am act
 
 ## Projects
 
-- **[The Wonder Library](wonder-library/)** – an interactive showcase of my favourite books (mid-term project). Live: https://satvik-devgan.github.io/Web-Designing/wonder-library/
+- **[My Library](my-library/)** – an interactive showcase of my favourite books (project). Live: https://satvik-devgan.github.io/Web-Designing/my-library/

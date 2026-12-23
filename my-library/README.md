@@ -1,10 +1,10 @@
-# ✦ The Wonder Library
+# ✦ My Library
 
 *Every book is a door.*
 
 A personal showcase of my favourite books. Not a catalogue of every book, just the twenty worlds that mean the most to me, from Hogwarts and Narnia to Middle-earth, Olympus, Panem and the bottom of Captain Nemo's ocean.
 
-**Web Designing Mid-Term Project** · B.Tech, Manav Rachna University · Satvik Devgan
+**Web Designing Project** · B.Tech, Manav Rachna University · Satvik Devgan
 
 ## Features
 
@@ -30,7 +30,7 @@ HTML5, CSS3 (3D transforms, clip-path, keyframe animations, grid, flexbox, media
 ## Project structure
 
 ```
-wonder-library/
+my-library/
 ├── index.html
 ├── css/style.css
 └── js/
