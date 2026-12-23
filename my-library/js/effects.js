@@ -133,7 +133,12 @@ function StardustHero(canvas) {
   }).observe(canvas);
 
   // wait for the display font so the text shape is right
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { init(); requestAnimationFrame(frame); });
+  const fontReady = document.fonts
+    ? Promise.race([document.fonts.load('700 100px "Cinzel Decorative"'), new Promise(r => setTimeout(r, 2500))])
+    : Promise.resolve();
+  fontReady.then(() => { init(); requestAnimationFrame(frame); });
+  // if the font arrives late, rebuild the title in the right shape
+  if (document.fonts) document.fonts.addEventListener("loadingdone", () => init());
 }
 
 /* ---------------------------------------------------------
