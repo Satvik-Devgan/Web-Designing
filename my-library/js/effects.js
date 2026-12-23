@@ -37,6 +37,12 @@ function StardustHero(canvas) {
     o.textAlign = "center";
     o.textBaseline = "middle";
     o.font = `700 ${size}px "Cinzel Decorative", "Cormorant Garamond", serif`;
+    // shrink the title until it fits inside the screen with a small margin
+    const widest = Math.max(...lines.map(l => o.measureText(l).width));
+    if (widest > W * 0.88) {
+      size *= (W * 0.88) / widest;
+      o.font = `700 ${size}px "Cinzel Decorative", "Cormorant Garamond", serif`;
+    }
     // centre the title in the empty space reserved for it in the hero
     const spacer = document.querySelector(".hero-spacer");
     const cr = canvas.getBoundingClientRect(), sr = spacer.getBoundingClientRect();
